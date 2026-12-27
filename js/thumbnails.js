@@ -1,3 +1,5 @@
+import {openPicture} from './picture.js';
+
 const container = document.querySelector('.pictures');
 const template = document.querySelector('#picture').content.querySelector('.picture');
 
@@ -10,6 +12,10 @@ const renderThumbnails = (photos) => {
     image.alt = photo.description;
     thumbnail.querySelector('.picture__likes').textContent = photo.likes;
     thumbnail.querySelector('.picture__comments').textContent = photo.comments.length;
+    thumbnail.addEventListener('click', (evt) => {
+      evt.preventDefault();
+      openPicture(photo);
+    });
     fragment.append(thumbnail);
   });
   container.append(fragment);
