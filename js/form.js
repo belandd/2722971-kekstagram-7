@@ -1,3 +1,4 @@
+import {resetEditor} from './editor.js';
 import {createValidation} from './validation.js';
 
 const form = document.querySelector('.img-upload__form');
@@ -11,6 +12,7 @@ function closeForm() {
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onDocumentKeydown);
   form.reset();
+  resetEditor();
   pristine.reset();
 }
 
