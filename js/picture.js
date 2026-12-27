@@ -1,3 +1,4 @@
+const COMMENTS_PER_PAGE = 5;
 const dialog = document.querySelector('.big-picture');
 const image = dialog.querySelector('.big-picture__img img');
 const list = dialog.querySelector('.social__comments');
@@ -16,7 +17,16 @@ const renderComments = (comments) => {
     item.querySelector('.social__text').textContent = message;
     fragment.append(item);
   });
-  list.replaceChildren(fragment);
+  list.append(fragment);
+};
+
+let commentsForPhoto = [];
+
+const showNextComments = () => {
+  const start = list.childElementCount;
+  renderComments(commentsForPhoto.slice(start, start + COMMENTS_PER_PAGE));
+  counter.querySelector('.comments-shown').textContent = list.childElementCount;
+  loader.classList.toggle('hidden', list.childElementCount >= commentsForPhoto.length);
 };
 
 function onDocumentKeydown(evt) {
@@ -37,15 +47,17 @@ const openPicture = ({url, description, likes, comments}) => {
   dialog.querySelector('.social__caption').textContent = description;
   dialog.querySelector('.likes-count').textContent = likes;
   dialog.querySelector('.comments-count').textContent = comments.length;
-  renderComments(comments);
-  counter.classList.add('hidden');
-  loader.classList.add('hidden');
+  commentsForPhoto = comments;
+  list.replaceChildren();
+  showNextComments();
+  list.scrollTop = 0;
   dialog.classList.remove('hidden');
   document.body.classList.add('modal-open');
   document.addEventListener('keydown', onDocumentKeydown);
   closeButton.focus();
 };
 
+loader.addEventListener('click', showNextComments);
 closeButton.addEventListener('click', closePicture);
 
 export {openPicture};
