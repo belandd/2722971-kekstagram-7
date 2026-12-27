@@ -15,7 +15,6 @@ function closeForm() {
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onDocumentKeydown);
   form.reset();
-  resetEditor();
   pristine.reset();
 }
 
@@ -37,6 +36,7 @@ const openForm = () => {
 
 input.addEventListener('change', openForm);
 cancel.addEventListener('click', closeForm);
+form.addEventListener('reset', resetEditor);
 
 const setPending = (pending) => {
   submit.disabled = pending;
