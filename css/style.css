@@ -1411,3 +1411,15 @@ main {
 .effect-level__slider .noUi-connect {
   background: #ffe753;
 }
+
+.error,
+.success {
+  z-index: 3;
+}
+
+.data-error {
+  padding: 16px;
+  background: #922d25;
+  color: #ffffff;
+  text-align: center;
+}
