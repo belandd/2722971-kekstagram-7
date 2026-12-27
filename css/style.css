@@ -1403,3 +1403,11 @@ main {
   font-size: 16px;
   line-height: 1.4;
 }
+
+.effect-level__slider {
+  margin: 7px 28px;
+}
+
+.effect-level__slider .noUi-connect {
+  background: #ffe753;
+}
