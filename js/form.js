@@ -1,3 +1,4 @@
+import {showPreview, clearPreview} from './preview.js';
 import {sendPhoto} from './api.js';
 import {showMessage} from './messages.js';
 import {resetEditor} from './editor.js';
@@ -16,6 +17,7 @@ function closeForm() {
   document.removeEventListener('keydown', onDocumentKeydown);
   form.reset();
   resetEditor();
+  clearPreview();
   pristine.reset();
 }
 
@@ -29,6 +31,7 @@ const openForm = () => {
   if (!input.files.length) {
     return;
   }
+  showPreview(input.files[0]);
   overlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
   document.addEventListener('keydown', onDocumentKeydown);
